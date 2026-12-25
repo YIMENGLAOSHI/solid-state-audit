@@ -1,5 +1,7 @@
 # 固态电池「量产承诺分级」审计 v1.0
 
+> 🏠 [账户主页](https://github.com/YIMENGLAOSHI) ｜ 🗂 [全目录 garden-index](https://github.com/YIMENGLAOSHI/garden-index) ｜ 📜 [运营登记 garden-registry](https://github.com/YIMENGLAOSHI/garden-registry)
+
 > 状态：**RUNNING（执行线，第一批 S4）** ｜ 启动：2026-12-22
 > 来源：[`garden-feasibility/scouting`](https://github.com/YIMENGLAOSHI/garden-feasibility) 赛道 10 · Score 4 · Rank 1
 > 纪律：所有主张标 E0–E4 与来源日期；无口径 = E0；禁止跨口径比较；不申请专利、不持权益。
