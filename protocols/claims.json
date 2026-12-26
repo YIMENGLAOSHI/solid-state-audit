@@ -1,6 +1,104 @@
 {
   "repo": "solid-state-audit",
-  "protocols_version": "v0.2.0",
-  "note": "对外宣称的量化结论逐条登记；pass@k/pass^k/CI 见 EVAL-005，multiplicity/power/I2/leak 见 STAT-006。空数组表示本仓当前无量化对外结论。",
-  "claims": []
+  "protocols_version": "v0.4.2",
+  "note": "桥接本仓 ledger/claims.csv（14 行台账为权威，含 E0–E2 证据分级）。此处不复制台账，只把会被对外引用的数字与「不得引用」判决钉死。",
+  "claims": [
+    {
+      "id": "gbt43568-full-solid-threshold",
+      "kind": "quant_claim",
+      "evidence": "ledger/claims.csv",
+      "source_date": "2026-07-01",
+      "value": 5,
+      "unit": "% (电解液占比上限)",
+      "reconciled": true,
+      "derivation": "GB/T 43568-2026：电解液 <5% 且 120℃真空烘烤 6h 失重率 ≤0.5% 才可称全固态；5–20% 统一称混合固液",
+      "can_be_quoted": true,
+      "quote_scope": "引用必须同时给出失重率 ≤0.5% 与生效日 2026-07-01，只引 5% 会漏掉可检验的那一半"
+    },
+    {
+      "id": "mixed-solid-bake-loss-survey",
+      "kind": "quant_claim",
+      "evidence": "ledger/claims.csv",
+      "source_date": "2026-12-22",
+      "value": 17,
+      "unit": "款 (标称混合固液样品)",
+      "reconciled": true,
+      "derivation": "17 款标称混合固液样品失重率 1.68%–10.33%，真正全固态普遍 <0.3%（中汽中心披露，E2）",
+      "can_be_quoted": true,
+      "quote_scope": "来源为中汽中心披露的 E2 转述，不是本仓实测；须标明"
+    },
+    {
+      "id": "fake-320-9-elimination",
+      "kind": "quant_claim",
+      "evidence": "ledger/claims.csv",
+      "source_date": "2026-12-22",
+      "value": 97.2,
+      "unit": "% (宣称淘汰率)",
+      "reconciled": false,
+      "derivation": "「320 家企业仅 9 家通过认证」被中汽中心首席科学家王芳公开辟谣，中汽中心未做过该判定；系 AI 生成虚假新闻",
+      "can_be_quoted": false,
+      "note": "任何形式引用（含「据说」「网传」）都不得出现；可引用的只有「该说法已被官方辟谣」"
+    },
+    {
+      "id": "solid-vs-lfp-cost-gap",
+      "kind": "quant_claim",
+      "evidence": "ledger/claims.csv",
+      "source_date": "2026-12",
+      "value": 1.6,
+      "unit": "元/Wh (全固态下界)",
+      "reconciled": true,
+      "derivation": "全固态 1.6–2.2 元/Wh vs 磷酸铁锂 0.39–0.5 元/Wh，差 3–5 倍（Mysteel 2026-12，E1）",
+      "can_be_quoted": true,
+      "quote_scope": "成本随规模与良率快速变化，禁止跨年份直接比较；须同附区间而非单点"
+    },
+    {
+      "id": "install-2027-2.3gwh",
+      "kind": "quant_claim",
+      "evidence": "ledger/claims.csv",
+      "source_date": "2026-12",
+      "value": 2.3,
+      "unit": "GWh (2027 全年装机预计)",
+      "reconciled": true,
+      "derivation": "对比 2026 半固态约 82 GWh；丰田量产推迟至 2028（金融界/21 财经，E1）",
+      "can_be_quoted": true,
+      "quote_scope": "机构测算口径，非企业承诺核验"
+    },
+    {
+      "id": "byd-nail-32c",
+      "kind": "quant_claim",
+      "evidence": "ledger/claims.csv",
+      "source_date": "2026-04",
+      "value": 32,
+      "unit": "℃ (针刺后最高温度)",
+      "reconciled": false,
+      "derivation": "中汽研车规安全测试（不等于 GB/T 43568 核验）；电解液占比/失重率未披露 → 台账判 E0",
+      "can_be_quoted": false,
+      "note": "只能作为「厂商宣称 + 安全测试」记录引用，不得作为国标核验结论；安全测试与国标核验是两件事"
+    },
+    {
+      "id": "byd-yield-90-or-82",
+      "kind": "quant_claim",
+      "evidence": "ledger/claims.csv",
+      "source_date": "2026-12",
+      "value": 90,
+      "unit": "% (中试良率)",
+      "reconciled": false,
+      "derivation": "同一时段另有 82% 口径；自披露，未见第三方核验（Mysteel/21 财经，E1）",
+      "can_be_quoted": false,
+      "note": "口径不一且无第三方核验，不得作为已达良率引用；宁德时代「Q4 目标 ≥90%」更属目标口径，等同处理"
+    },
+    {
+      "id": "yiwei-no-gb-indicator-disclosure",
+      "kind": "quant_claim",
+      "evidence": "ledger/claims.csv",
+      "source_date": "2026-12-22",
+      "value": 0,
+      "unit": "项 (公开披露的国标指标数)",
+      "reconciled": true,
+      "derivation": "scouting 2026-12-22 复核未找到电解液占比与失重率的公开披露，台账判 E0",
+      "can_be_quoted": true,
+      "quote_scope": "只能表述为「无公开披露」，不得写成「未达标」；E0 是审计结论不是产品质量判决"
+    }
+  ],
+  "unregistered_note": "巨湾技研 260–480 Wh/kg、太蓝 400 Wh/kg 因核验方未指明或关键指标未公开，保留在台账未升为可引用 claim。"
 }
