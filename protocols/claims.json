@@ -1,7 +1,7 @@
 {
   "repo": "solid-state-audit",
   "protocols_version": "v0.4.3",
-  "note": "桥接本仓 ledger/claims.csv（14 行台账为权威，含 E0–E2 证据分级）。此处不复制台账，只把会被对外引用的数字与「不得引用」判决钉死。台账只记到月的 4 条以 source_date_precision=month 显式声明精度，按月可引、不得按具体某日引用。",
+  "note": "桥接本仓 ledger/claims.csv（14 行台账为权威，含 E0–E2 证据分级）。此处不复制台账，只把会被对外引用的数字与「不得引用」判决钉死。台账只记到月的 4 条以 source_date_precision=month 显式声明精度，按月可引、不得按具体某日引用。2026-12-30 按 16 条候选差额复核补登 3 条：国轩良率、宁德目标、比亚迪 60Ah 的低温与循环两项。",
   "claims": [
     {
       "id": "gbt43568-full-solid-threshold",
@@ -106,7 +106,49 @@
       "derivation": "scouting 2026-12-22 复核未找到电解液占比与失重率的公开披露，台账判 E0",
       "can_be_quoted": true,
       "quote_scope": "只能表述为「无公开披露」，不得写成「未达标」；E0 是审计结论不是产品质量判决"
+    },
+    {
+      "id": "guoxuan-yield-90-selfdisclosed",
+      "kind": "quant_claim",
+      "evidence": "ledger/claims.csv",
+      "source_date": "2026-12",
+      "source_date_precision": "month",
+      "source_date_note": "台账 claim_date 只记到 2026-12，原始报道（Mysteel，scouting N-10-11）未给具体日；按月可引、不得按具体某日引用",
+      "value": 90,
+      "unit": "% (中试良率，自述 >90%)",
+      "reconciled": false,
+      "derivation": "国轩「全固态中试良率 >90%」，自披露、单一来源（Mysteel，E1），无第三方核验",
+      "can_be_quoted": false,
+      "note": "与比亚迪 byd-yield-90-or-82 同为 90% 口径但证据链不同：国轩只有一条自披露来源，未见任何第二来源，也不存在 82% 对照。不得把两家 90% 合并当行业良率，更不得与宁德目标混谈"
+    },
+    {
+      "id": "catl-yield-target-90-q4",
+      "kind": "quant_claim",
+      "evidence": "ledger/claims.csv",
+      "source_date": "2026-12",
+      "source_date_precision": "month",
+      "source_date_note": "台账 claim_date 只记到 2026-12，原始报道（21 财经，scouting N-10-11）未给具体日；按月可引",
+      "value": 90,
+      "unit": "% (Q4 良率目标，>=90%)",
+      "reconciled": false,
+      "derivation": "宁德时代「全固态良率目标 Q4 >=90%」，是目标口径（E1），不是实测结果，也没有任何达成情况披露",
+      "can_be_quoted": false,
+      "note": "目标不是事实，不得当作已达成良率引用。与国轩的失效机制不同：国轩是「已达成但不实」，本条是「计划达到」，性质不同故单列。byd-yield-90-or-82 的 note 只是文字提及本条，不构成可拦截条目"
+    },
+    {
+      "id": "byd-60ah-coldcycle-85-10000",
+      "kind": "quant_claim",
+      "evidence": "ledger/claims.csv",
+      "source_date": "2026-04",
+      "source_date_precision": "month",
+      "source_date_note": "台账 claim_date 只记到 2026-04，媒体转述未给具体日；按月可引、不得按具体某日引用",
+      "value": 85,
+      "unit": "% (-30℃ 放电容量保持)",
+      "reconciled": false,
+      "derivation": "台账同一行三个数字：针刺后最高 32℃（已由 byd-nail-32c 钉死）、-30℃ 放电保持 85%、循环 >10000 次。三者同源同判决，E0：电解液占比与失重率未披露，中汽研车规安全测试不等于 GB/T 43568 核验",
+      "can_be_quoted": false,
+      "quote_scope": "只能表述为厂商宣称 + 车规安全测试记录；不得写成通过 GB/T 43568 核验。-30℃ 保持 85% 与循环 >10000 次不可单独摘出当产品能力结论，须与 32℃ 针刺同源同附"
     }
   ],
-  "unregistered_note": "巨湾技研 260–480 Wh/kg、太蓝 400 Wh/kg 因核验方未指明或关键指标未公开，保留在台账未升为可引用 claim。"
+  "unregistered_note": "巨湾技研 260–480 Wh/kg、太蓝 400 Wh/kg 因核验方未指明或关键指标未公开，保留在台账未升为可引用 claim。另：docs/审计方法.md 的分级判据表（电解液 <5% / 5–20% / >20% 三档）是判据不是结果，不登记为 claim；其中 >20% 判液态带【假设】标注，系国标公开摘录未覆盖该区间时的本仓推断，已在审计方法.md 原位声明，不另立条目。"
 }
