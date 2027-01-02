@@ -1,7 +1,11 @@
 # claims 待登记清单（自动扫描，非结论）
 
-本文件由 `frontier-watch/tools/claim_scan.py` 生成。
+本文件由 `frontier-watch/tools/claim_scan.py` **v0.8.3** 生成，扫描日 2027-01-02。
+本次参数：`max_files=14, max_tables=20, schema=on`
 **它不是结论，也不判定真伪**——只是把带数字的表述摆出来，让作者决定哪些要登记。
+
+> 版本行的用途：扫描规则变更会改变候选集合（v0.8.2 补量级信号时 13 仓 131 → 160）。
+> 清单若由旧版生成，它列出的候选就不完整，而**未列出的数字无法被审阅**。
 
 ## 为什么要有这一步
 
@@ -12,8 +16,8 @@
 
 ## 扫描范围
 
-本次扫描 3 个 Markdown 文件、1 个表格/JSON 台账文件，共命中 16 条量化表述候选
-（Markdown 8 条，台账 8 条）。
+本次扫描 3 个 Markdown 文件、1 个表格/JSON 台账文件，共命中 19 条量化表述候选
+（Markdown 8 条，台账 11 条）。
 
 台账也算候选，是因为**宣称为不因换了文件格式就不算宣称**。把数字写进 `ledger/*.csv`
 或 `registry/*.json` 不会让它消失，只会让只扫 Markdown 的工具漏掉它。
@@ -24,7 +28,7 @@
 | `docs/审计方法.md:12` | Markdown | stat_test | pct | \| < 5% \| > 0.5% \| 未达标（不得称全固态） \| |
 | `docs/审计方法.md:13` | Markdown | stat_test | pct | \| 5% – 20% \| （不作要求） \| **混合固液** \| |
 | `docs/审计方法.md:14` | Markdown | stat_test | pct | \| > 20% \| （不作要求） \| **液态**【假设】（国标公开摘录未覆盖该区间，按常规锂电口径） \| |
-| `docs/审计方法.md:17` | Markdown | stat_test | pct | - 标准编制期实测背景（E2）：17 款标称「混合固液」样品失重率 1.68%–10.33%， |
+| `docs/审计方法.md:17` | Markdown | stat_test | pct,magnitude | - 标准编制期实测背景（E2）：17 款标称「混合固液」样品失重率 1.68%–10.33%， |
 | `docs/审计方法.md:18` | Markdown | stat_test | pct | 真正全固态普遍 <0.3%（scouting N-10-07）——说明失重率判据有实测区分力。 |
 | `docs/案例_320进9虚假信息.md:8` | Markdown | stat_test | pct | **「320 家企业仅 9 家通过认证、淘汰率 97.2%」**——声称是对 GB/T 43568-2026 |
 | `docs/案例_320进9虚假信息.md:33` | Markdown | stat_test | pct | 1. **主张可定位**：「320 家」「9 家」「97.2%」三个数字使主张精确到可核验； |
@@ -32,9 +36,12 @@
 | `ledger/claims.csv:4` | 台账 | stat_test | pct | 全固态中试良率 >90%（另有 82% 口径） |
 | `ledger/claims.csv:5` | 台账 | stat_test | pct | 全固态良率目标 Q4 >=90% |
 | `ledger/claims.csv:6` | 台账 | stat_test | pct | 全固态中试良率 >90% |
+| `ledger/claims.csv:8` | 台账 | stat_test | magnitude | 30Ah 锂金属（氧聚复合）电芯通过国标核验，能量密度 >400 Wh/kg |
+| `ledger/claims.csv:9` | 台账 | stat_test | magnitude | 首个按新国标量产下线的固态电池（260-480 Wh/kg） |
 | `ledger/claims.csv:10` | 台账 | stat_test | mult,money | 全固态电芯 1.6-2.2 元/Wh vs 磷酸铁锂 0.39-0.5 元/Wh（差 3-5 倍） |
+| `ledger/claims.csv:11` | 台账 | stat_test | magnitude | 2027 全年装机预计约 2.3 GWh（对比 2026 半固态约 82 GWh）；丰田量产推迟至 2028 |
 | `ledger/claims.csv:12` | 台账 | stat_test | pct | GB/T 43568-2026 实施：电解液 <5% 且 120℃真空烘烤 6h 失重率 <=0.5% 才能称全固态；5-20% 统一称混合固液；禁用半固态/准固态 |
-| `ledger/claims.csv:13` | 台账 | stat_test | pct | 17 款标称混合固液样品失重率 1.68%-10.33%；真正全固态普遍 <0.3% |
+| `ledger/claims.csv:13` | 台账 | stat_test | pct,magnitude | 17 款标称混合固液样品失重率 1.68%-10.33%；真正全固态普遍 <0.3% |
 | `ledger/claims.csv:14` | 台账 | stat_test | pct | 「320 家企业仅 9 家通过认证、淘汰率 97.2%」 |
 
 
@@ -75,5 +82,5 @@
 
 ## 当前状态
 
-16 条候选，**均未登记**。在登记之前，本仓的量化结论对外不成立。
+19 条候选，**均未登记**。在登记之前，本仓的量化结论对外不成立。
 
